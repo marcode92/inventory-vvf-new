@@ -1,0 +1,49 @@
+CREATE TABLE categoria (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome_categoria VARCHAR(100) NOT NULL UNIQUE
+);
+
+crea la tabella categoria e non puoi inserire più categorie con lo stesso nome
+
+CREATE TABLE sottocategoria (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome_sottocategoria VARCHAR(100) NOT NULL,
+    id_categoria INTEGER NOT NULL,
+
+    CONSTRAINT fk_categoria
+        FOREIGN KEY (id_categoria)
+        REFERENCES categoria(id),
+
+    CONSTRAINT uq_nome_sottocategoria
+        UNIQUE (id_categoria, nome_sottocategoria),
+
+    CONSTRAINT uq_sottocategoria_categoria
+        UNIQUE (id, id_categoria)
+);
+
+crea sottocategoria e le coppie:
+nome categoria sottocategoria non si possono ripetere
+id e id categoria non si possono ripetere
+
+ALTER TABLE modello
+ADD COLUMN id_categoria INTEGER,
+ADD COLUMN id_sottocategoria INTEGER
+
+creo le chiavi esterne su modello delle due tab
+
+ALTER TABLE modello
+ADD CONSTRAINT fk_modello_sottocategoria
+FOREIGN KEY (id_sottocategoria, id_categoria)
+REFERENCES sottocategoria(id, id_categoria);
+
+questo constraint verifica che la coppia id e id categoria quindi sottocateg e categ
+sia esistente nella tabella sottocategoria. Il vincolo di unicità 
+
+CONSTRAINT uq_sottocategoria_categoria
+        UNIQUE (id, id_categoria)
+sarebbe ridondante in quanto id sulla tab sottocategoria è univoco
+ma se non lo fai, postgres ti blocca e non ti fa creare la chiave esterna. perché?
+perché la chiave esterna composta non è univoca nella tabella di arrivo ma deve garantire
+che i record a cui si riferisce nelle tabelle di partenza non siano duplicati. Cioè è come una
+freccia che deve puntare in un punto preciso
+

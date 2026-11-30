@@ -32,7 +32,7 @@ assetModel = new FormGroup({
   id_categoria: new FormControl(''),
   sottocategoria: new FormControl(''),
   id_sottocategoria: new FormControl(''),
-  caratteristiche: new FormControl(''),
+  caratteristiche: new FormControl('',[Validators.required]),
 })
 
   constructor(private serviceInventory: ServiceInventory, private snackBar: MatSnackBar
@@ -71,30 +71,23 @@ assetModel = new FormGroup({
       } else {
         this.assetModel.markAllAsTouched();
         if(this.assetModel.valid){
+          const id_sottocategoria = this.assetModel.get('id_sottocategoria')?.value;
 
-          if(this.assetModel.get('id_sottocategoria')?.value)
           this.obj_model = {
             nome_modello: this.assetModel.get('nome_modello')?.value || '',
             id_categoria: this.assetModel.get('id_categoria')?.value || '',
-            id_sottocategoria: this.assetModel.get('id_sottocategoria')?.value || '',
+            ...(id_sottocategoria? { id_sottocategoria } : {}),
             caratteristiche: this.assetModel.get('caratteristiche')?.value || '',
-          }
-          else {
-           this.obj_model = {
-            nome_modello: this.assetModel.get('nome_modello')?.value || '',
-            id_categoria: this.assetModel.get('id_categoria')?.value || '',
-            caratteristiche: this.assetModel.get('caratteristiche')?.value || '',
-          } 
           }
 
           this.serviceInventory.createModel(this.obj_model).subscribe(
             {
               next: () => {
-                this.snackBar.open("saved")
+                this.snackBar.open("Modello creato",'',{duration:3000})
               },
               error: () => {
                 this.error = "errore durante il salvataggio"
-                this.snackBar.open(this.error)
+                 this.snackBar.open(this.error,'',{duration:3000})
               }
             })
         }}

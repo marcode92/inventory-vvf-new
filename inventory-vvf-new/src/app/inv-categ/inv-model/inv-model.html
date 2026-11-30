@@ -41,6 +41,9 @@
     <mat-form-field class="description">
         <textarea matInput rows="7"
   maxlength="1500" type="text" formControlName="caratteristiche"></textarea>
+  <mat-error *ngIf="assetModel.get('caratteristiche')?.hasError('required')">
+                Campo obbligatorio
+            </mat-error>
    <mat-hint align="end">
     {{ assetModel.get('caratteristiche')?.value?.length || 0 }}/1500
   </mat-hint>

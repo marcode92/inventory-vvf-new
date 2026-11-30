@@ -16,7 +16,7 @@ import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { ArrivalSave, ArrivalTableInfo } from '../yaml/inventory-yaml';
+import { ArrivalSave, ArrivalTableInfo, Article, Stato } from '../yaml/inventory-yaml';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @Component({
@@ -58,7 +58,6 @@ export class InvArrivi {
 
   save() {
    let arrival: ArrivalSave = {}
-   let id_modello: string;
    let data_arrivo = formatDate(
     this.arrivalCtrl.get('data_arrivo')!.value,
     'dd-MM-yyyy',
@@ -66,7 +65,6 @@ export class InvArrivi {
 
     if (this.selection.hasValue()) {
       const id_modello = this.selection.selected[0].id_modello;
-      console.log("id_modellooo",id_modello)
       
       arrival = {
         quantita: this.arrivalCtrl.get('quantita')?.value || '0',
@@ -74,10 +72,15 @@ export class InvArrivi {
         id_modello,
         data_creation: data_arrivo || '',
       }
-      this.serviceInventory.createArrival(arrival).subscribe(x =>{
-        console.log(x)
-      })
       
+
+      this.serviceInventory.createArrival(arrival).pipe(
+        tap(z => console.log("qui",z)),
+        switchMap(res => res?this.serviceInventory.createListArticle(
+          {stato: Stato.MAGAZZINO, id_arrivo: res.id_arrivo}, arrival.quantita) : of({})))
+      .subscribe(x =>{
+        console.log(x)
+      })      
     } else {
        const error = "Seleziona un modello"
                 this.snackBar.open(error,'',{duration:3000})

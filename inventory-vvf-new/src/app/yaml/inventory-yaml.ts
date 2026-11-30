@@ -17,12 +17,12 @@ export interface Sottocategoria {
 }
 
 export interface Article {
-  id_modello:string,
-  caratteristiche: string,
-  stato: 'DA_INVENTARIARE' | 'FUORI_USO' | 'MAGAZZINO',
-  creation_date:  Date,
-  categoria:string,
-  sottocategoria:string
+  id_arrivo?:number,
+  data_inv?:string,
+  num_inv?:string,
+  num_seriale?:string,
+  stato?: Stato,
+ 
 }
 
 export interface ArrivalTableInfo {
@@ -35,6 +35,7 @@ export interface ArrivalTableInfo {
 }
 
 export interface ArrivalSave {
+  id_arrivo?:number,
   id_modello?:string,
   quantita?: string,
   mittente?: string,
