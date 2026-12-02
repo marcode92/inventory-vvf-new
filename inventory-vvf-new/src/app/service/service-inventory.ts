@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ArrivalSave, ArrivalTableInfo, Article, Categoria, Model, Sottocategoria } from '../yaml/inventory-yaml';
+import { ArrivalSave, ArrivalTableInfo, Article, ArticleDetails, Categoria, Model, Sottocategoria } from '../yaml/inventory-yaml';
 import { InvArticolo } from '../inv-articolo/inv-articolo';
 
 @Injectable({
@@ -63,4 +63,10 @@ export class ServiceInventory {
   createListArticle(body: Article,q?:string): Observable<Article> {
     return this.http.post<Article>(`${this.baseUrl}/arrivi/articolo/${q}`, body)
   }
+  getArticleDetails(id_articolo?:string): Observable<ArticleDetails[]> {
+    return this.http.get<ArticleDetails[]>(`${this.baseUrl}/articolo`)
+  }
+updateArticle(body: Article,id?:string){
+      return this.http.put<Article>(`${this.baseUrl}/articolo/${id}`, body)
+}
 }

@@ -18,6 +18,7 @@ import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { ArrivalSave, ArrivalTableInfo, Article, Stato } from '../yaml/inventory-yaml';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-inv-arrivi',
@@ -48,7 +49,7 @@ export class InvArrivi {
     mittente: new FormControl(''),
   })
 
-  constructor(private serviceInventory: ServiceInventory, private snackBar: MatSnackBar) { }
+  constructor(private serviceInventory: ServiceInventory, private snackBar: MatSnackBar, private router:Router) { }
 
   ngOnInit() {
     this.serviceInventory.getArrivalTableInfo().subscribe(x => {
@@ -80,6 +81,7 @@ export class InvArrivi {
           {stato: Stato.MAGAZZINO, id_arrivo: res.id_arrivo}, arrival.quantita) : of({})))
       .subscribe(x =>{
         console.log(x)
+                              this.router.navigate(['/home']);
       })      
     } else {
        const error = "Seleziona un modello"

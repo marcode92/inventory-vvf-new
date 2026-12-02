@@ -21,7 +21,7 @@ export interface Article {
   data_inv?:string,
   num_inv?:string,
   num_seriale?:string,
-  stato?: Stato,
+  stato?: string,
  
 }
 
@@ -40,6 +40,16 @@ export interface ArrivalSave {
   quantita?: string,
   mittente?: string,
   data_creation?: string,
+}
+
+export interface ArticleDetails {
+              id?: string,
+              nome_modello?: string, 
+              nome_categoria?:string, 
+              nome_sottocategoria?:string, 
+              mittente?:string,
+              num_seriale?:string,
+              num_inv?:string
 }
 
 export enum Stato {

@@ -11,6 +11,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { Model } from '../../yaml/inventory-yaml';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-inv-model',
@@ -35,7 +36,8 @@ assetModel = new FormGroup({
   caratteristiche: new FormControl('',[Validators.required]),
 })
 
-  constructor(private serviceInventory: ServiceInventory, private snackBar: MatSnackBar
+  constructor(private serviceInventory: ServiceInventory, 
+    private snackBar: MatSnackBar, private router: Router
     ) {}
    
 
@@ -84,6 +86,8 @@ assetModel = new FormGroup({
             {
               next: () => {
                 this.snackBar.open("Modello creato",'',{duration:3000})
+                      this.router.navigate(['/home']);
+
               },
               error: () => {
                 this.error = "errore durante il salvataggio"

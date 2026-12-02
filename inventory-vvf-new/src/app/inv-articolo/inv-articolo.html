@@ -1,65 +1,64 @@
-<div>
-    <mat-icon>
-        laptop
+<div class="title-container">
+    <mat-icon fontSet="material-symbols-outlined" class="layers-icon">
+        deployed_code
     </mat-icon>
-    <div>Aggiungi ad inventario </div>
+    <h2>Gestione Articoli </h2>
 </div>
-    <form [formGroup]="assetModel" class="form-container">
-
-        <div class="row-position">
-            <div class="info-box">
-                <mat-icon>privacy_tip</mat-icon>
-                <div class="mod-sel">
-                    <mat-label>Modello Selezionato</mat-label>
-                    <input matInput [value]="nomeModello" type="text" readonly />
-                </div>
-            </div>
-            <div class="info-box">
-                <mat-icon class="layers-icon">layers</mat-icon>
-                    <mat-label>Asset Inventariati</mat-label>
-                    <input matInput type="text" [value]="qty" />
-            </div>
-        </div>
-
-        <section class="section-box">
-            <div class="section-header">
-                <h3>
-                    Dati inventario
-                </h3>
-                <div class="section-content">
-                    <mat-form-field appearance="outline">
-                        <mat-label>Numero inventario</mat-label>
-                        <input matInput type="text" formControlName="num_inv" />
-                    </mat-form-field>
-                    <mat-form-field appearance="outline">
-                        <mat-label>seriale</mat-label>
-                        <input matInput type="text" formControlName="seriale" />
-                    </mat-form-field>
-                </div>
-            </div>
-        </section>
-        <section class="section-box">
-            <div class="section-header">
-                <h3>
-                    Caratteristiche tecniche
-                </h3>
-
-                <div formArrayName="tecn" class="fields-grid section-content">
-                    <div *ngFor="let field of tecnCtrl.controls; let i = index" class="field-row">
-                        <mat-form-field appearance="outline">
-                            <mat-label>Nome Campo</mat-label>
-                            <input matInput type="text" [formControlName]="i" />
-                            <!-- <mat-error *ngIf="field.get('i')?.hasError('required')">
-                                Campo obbligatorio
-                            </mat-error> -->
-                        </mat-form-field>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </form>
-
-<!-- <mat-dialog-actions align="end" class="dialog-actions">
-    <button mat-button mat-dialog-close>Annulla</button>
-    <button mat-raised-button color="primary">Salva</button>
-</mat-dialog-actions> -->
+<div class="table-container">
+   <table mat-table [dataSource]="dataSource" >
+        <ng-container matColumnDef="nome_modello">
+            <th mat-header-cell *matHeaderCellDef>
+                Modello
+            </th>
+            <td mat-cell *matCellDef="let row"> {{ row.nome_modello }}</td>
+        </ng-container>
+        <ng-container matColumnDef="nome_categoria">
+            <th mat-header-cell *matHeaderCellDef>
+                Categoria
+            </th>
+            <td mat-cell *matCellDef="let row"> {{ row.nome_categoria }}</td>
+        </ng-container>
+        <ng-container matColumnDef="nome_sottocategoria">
+            <th mat-header-cell *matHeaderCellDef>
+                Sottocategoria
+            </th>
+            <td mat-cell *matCellDef="let row"> {{row.nome_sottocategoria || '\u2015'}}
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="mittente">
+            <th mat-header-cell *matHeaderCellDef>
+                Mittente
+            </th>
+            <td mat-cell *matCellDef="let row"> {{row.mittente}}
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="num_seriale">
+            <th mat-header-cell *matHeaderCellDef>
+                Seriale
+            </th>
+            <td mat-cell *matCellDef="let row"> 
+                <input matInput type="text" [formControl]="num_seriale"/>
+            </td>
+        </ng-container>
+        
+        <ng-container matColumnDef="num_inv">
+            <th mat-header-cell *matHeaderCellDef>
+                Num.Inventario
+            </th>
+            <td mat-cell *matCellDef="let row"> 
+                <input matInput type="text" [formControl]="num_inv"/>
+            </td>
+        </ng-container>
+        
+        <ng-container matColumnDef="confirm">
+            <th mat-header-cell *matHeaderCellDef>
+                Confirm
+            </th>
+            <td mat-cell *matCellDef="let row"> 
+                <button mat-button (click)="update(row)">V</button>
+            </td>
+        </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></tr>
+        <tr mat-row *matRowDef="let row; columns:displayedColumns"></tr>
+    </table>
+</div>

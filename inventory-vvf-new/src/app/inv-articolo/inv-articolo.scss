@@ -1,85 +1,56 @@
 
-.row-position {
+.title-container {
   display: flex;
   flex-direction: row;
   gap:16px;
   align-items: center;
   flex-wrap: wrap;
+  margin-top:12px
 }
 
-.info-box {
+
+.row-position {
     display: flex;
-    align-items: center;
-    gap:8px;
-  padding: 8px;
-  border: 1px solid #d5dce8;
-  border-radius: 12px;
-  background: #f5f7fa;
+    align-items: flex-start;
+    gap:24px;
 }
 
-.section-box {
-  margin-top: 20px;
-  border: 1px solid #d5dce8;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.section-header {
-  padding: 16px 20px;
-  background: #f5f7fa;
-  border-bottom: 1px solid #d5dce8;
-}
-
-.section-content {
-  display: flex;
-  gap: 16px;
-  padding: 20px;
-}
-
-.info-box input{
-    border: none;
-    outline: none;
-    background: transparent;
-     font-size: 16px;
-  font-weight: 600;
-  font-family: inherit;
-  color: #253858;
-  margin-bottom:12px
-}
-
-.info-box mat-label {
-   font-family: 'Roboto', sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  color: #344263;
-   height: 16px;
-  line-height: 28px;
-}
-
-.mod-sel{
+.col-position {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap:2px;
+     align-items: flex-start;    
 }
 
-
-.mod-sel mat-label{
-    margin:0px;
-    line-height: 28px;
+.info-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 16px;
+    height: calc(45vh - 116px);
+    overflow-y: auto;
+    border-radius: 12px;
+    background: #f5f7fa;
+    margin:12px; 
+    border: 1px solid #d5dce8;
+  }
+  
+  .table-container{
+    display: flex;
+    flex-direction: column;
+    height: calc(50vh - 116px);
+    overflow-y: auto;
+    border-radius: 12px;
+    background: #f5f7fa;
+    margin:12px; 
+    border: 1px solid #d5dce8;
 }
 
-.mod-sel input{
-    padding:0px;
-    border:none;
-    background: transparent;
-    height: 28px;
-    line-height: 28px;
+mat-form-field {
+  width: 250px;
 }
 
-.layers-icon {
-  color: #526080;
-  font-size: 33px;
-  width: 35px;
-  height: 35px;
+.footer-container {
+    display: flex;
+    justify-content: flex-end;
+    margin:12px; 
 }
