@@ -30,6 +30,11 @@ export const routes: Routes = [
         path:'assegnazione',
         loadComponent:() =>
             import('./inv-assegnazione/inv-assegnazione').then(x => x.InvAssegnazione)
+    },
+     {
+        path:'dettagli',
+        loadComponent:() =>
+            import('./inv-categ/inv-details/inv-details').then(x => x.InvDetails)
     }
 
 ];

@@ -6,6 +6,14 @@
         <h2>Crea nuovo modello </h2>
     </div>
 
+    <div class="row-position">
+        <div class="col-position">
+            <h4>Categoria: {{ assetModel.get('categoria')?.value }}</h4>
+        </div>
+        <div class="col-position">
+            <h4>Sottocategoria: {{ assetModel.get('sottocategoria')?.value }} </h4>
+        </div>
+    </div>
     <div class="col-position info-container">
         <h4>Nome Modello</h4>
         <mat-form-field>
@@ -19,22 +27,6 @@
                 Nome già esistente
             </mat-error>
         </mat-form-field>
-        <div class="row-position">
-            <div class="col-position">
-                <h4>Categoria</h4>
-                <mat-form-field>
-                    <input matInput type="text" formControlName="categoria" readonly tabindex="-1"
-                        style="pointer-events: none;" />
-                </mat-form-field>
-            </div>
-            <div class="col-position">
-                <h4>Sottocategoria</h4>
-                <mat-form-field>
-                    <input matInput type="text" formControlName="sottocategoria" readonly tabindex="-1"
-                        style="pointer-events: none;" />
-                </mat-form-field>
-            </div>
-        </div>
     </div>
     <mat-divider></mat-divider>
     <h3>DESCRIZIONE MODELLO (MAX 1500 CARATTERI)</h3>

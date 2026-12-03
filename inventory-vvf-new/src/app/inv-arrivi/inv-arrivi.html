@@ -57,18 +57,18 @@
             <label>Quantità *</label>
             <mat-form-field appearance="outline">
                 <input matInput type="number" formControlName="quantita" />
-                <!-- <mat-error *ngIf="field.get('value')?.hasError('required')">
+                <mat-error *ngIf="arrivalCtrl.get('quantita')?.hasError('required')">
                         Campo obbligatorio
-                    </mat-error> -->
+                    </mat-error>
             </mat-form-field>
         </div>
         <div class="col-position">
-            <label>Mittente</label>
+            <label>Fornitore</label>
             <mat-form-field appearance="outline">
-                <input matInput type="text" formControlName="mittente" />
-                <!-- <mat-error *ngIf="field.get('value')?.hasError('required')">
+                <input matInput type="text" formControlName="fornitore">
+                <mat-error *ngIf="arrivalCtrl.get('fornitore')?.hasError('required')">
                         Campo obbligatorio
-                    </mat-error> -->
+                    </mat-error>
             </mat-form-field>
         </div>
         </div>

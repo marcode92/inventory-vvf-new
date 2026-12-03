@@ -12,6 +12,7 @@ import { ServiceInventory } from '../service/service-inventory';
 import { filter, of, switchMap, tap } from 'rxjs';
 import { disabled } from '@angular/forms/signals';
 import { Categoria, Sottocategoria } from '../yaml/inventory-yaml';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-inv-categ',
@@ -30,7 +31,7 @@ export class InvCateg {
     sottocategoria: new FormControl({ value: '', disabled: true })
   })
 
-  constructor(private dialogRef: MatDialogRef<InvCateg>, private serviceInventory: ServiceInventory) { }
+  constructor(private dialogRef: MatDialogRef<InvCateg>, private serviceInventory: ServiceInventory, private router: Router) { }
   @ViewChild(InvAddCateg) invAddCateg!: InvAddCateg;
 
   ngOnInit() {
@@ -62,12 +63,37 @@ export class InvCateg {
   createModel() {
     if (this.categoryCtrl.valid) {
       this.dialogRef.close(this.categoryCtrl.value);
+
+      const cat = this.categoryCtrl.get('categoria')?.value || ''
+      const sottocat = this.categoryCtrl.get('sottocategoria')?.value || ''
+      
+      const data = {
+      id_categoria: this.categoryCtrl.get('categoria')?.value || '',
+      nome_categoria: this.listCatName.get(cat),
+      id_sottocategoria: this.categoryCtrl.get('sottocategoria')?.value || '',
+      nome_sottocategoria: this.listsottoCatName.get(sottocat)
+    }
+      this.router.navigate(['/model'], { state: data });
     }
 
   }
 
   add() {
     this.showaddcategory = !this.showaddcategory
+  }
+
+  addDetails(){
+    const cat = this.categoryCtrl.get('categoria')?.value || ''
+    const sottocat = this.categoryCtrl.get('sottocategoria')?.value || ''
+    
+    const data = {
+      id_categoria: this.categoryCtrl.get('categoria')?.value || '',
+      nome_categoria: this.listCatName.get(cat),
+      id_sottocategoria: this.categoryCtrl.get('sottocategoria')?.value || '',
+      nome_sottocategoria: this.listsottoCatName.get(sottocat)
+    }
+    this.dialogRef.close()
+    this.router.navigate(['/dettagli'],{state:data})
   }
 
   getNewCategory() {

@@ -44,9 +44,9 @@ export class InvArrivi {
   ];
 
   arrivalCtrl = new FormGroup({
-    quantita: new FormControl(''),
+    quantita: new FormControl('',Validators.required),
     data_arrivo: new FormControl<Date>(new Date(),{nonNullable:true}),
-    mittente: new FormControl(''),
+    fornitore: new FormControl('',Validators.required),
   })
 
   constructor(private serviceInventory: ServiceInventory, private snackBar: MatSnackBar, private router:Router) { }
@@ -64,12 +64,12 @@ export class InvArrivi {
     'dd-MM-yyyy',
     'it-IT')
 
-    if (this.selection.hasValue()) {
+    if (this.selection.hasValue() && this.arrivalCtrl.valid) {
       const id_modello = this.selection.selected[0].id_modello;
       
       arrival = {
         quantita: this.arrivalCtrl.get('quantita')?.value || '0',
-        mittente: this.arrivalCtrl.get('mittente')?.value || '',
+        fornitore: this.arrivalCtrl.get('fornitore')?.value || '',
         id_modello,
         data_creation: data_arrivo || '',
       }
@@ -84,8 +84,11 @@ export class InvArrivi {
                               this.router.navigate(['/home']);
       })      
     } else {
-       const error = "Seleziona un modello"
-                this.snackBar.open(error,'',{duration:3000})
+      if(!this.selection.hasValue()){
+        const error = "Seleziona un modello"
+                 this.snackBar.open(error,'',{duration:3000})
+      }
+      this.arrivalCtrl.markAllAsTouched();
     }
   }
 }

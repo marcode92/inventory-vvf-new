@@ -49,5 +49,6 @@
     <button mat-button mat-dialog-close>Annulla</button>
     <button *ngIf="showaddcategory" mat-raised-button color="primary" (click)="getNewCategory()">Salva</button>
     <button *ngIf="!showaddcategory" mat-raised-button color="primary" (click)="add()" disabled="true">Aggiungi categoria</button>
+    <button *ngIf="!showaddcategory" mat-raised-button color="primary" (click)="addDetails()">Dettagli sottocategoria</button>
     <button *ngIf="!showaddcategory" mat-raised-button color="primary" (click)="createModel()">Procedi</button>
 </mat-dialog-actions>

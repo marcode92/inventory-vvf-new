@@ -42,11 +42,6 @@ export class App {
       autoFocus: false
       }
     );
-    dialogRef.afterClosed().subscribe(data => {
-      this.router.navigate(['/model'], { state:data });
-      
-      /* this.dataSource.data = data; */
-    })
   }
   
 }

@@ -43,22 +43,13 @@ assetModel = new FormGroup({
 
   ngOnInit(){
     const data = history.state;
-    this.serviceInventory.getCategory(data.categoria).subscribe(c => {
-      console.log(data)
-      this.assetModel.patchValue({
-      categoria: c.nome_categoria,
-      id_categoria: c.id
-    });
-    })
 
-    if(data.sottocategoria){
-      this.serviceInventory.getSottoCategory(data.categoria,data.sottocategoria).subscribe(s =>{
-         this.assetModel.patchValue({
-      sottocategoria: s.nome_sottocategoria,
-      id_sottocategoria: s.id
+    this.assetModel.patchValue({
+      id_categoria: data.id_categoria,
+      categoria: data.nome_categoria || '',
+      id_sottocategoria: data.id_sottocategoria,
+      sottocategoria: data.nome_sottocategoria
     });
-      })
-    }
   }
 
   

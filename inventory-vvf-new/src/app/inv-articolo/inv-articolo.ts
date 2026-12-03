@@ -32,7 +32,7 @@ export class InvArticolo {
     'nome_categoria',
     'nome_sottocategoria',
     'nome_modello',
-    'mittente',
+    'fornitore',
     'num_inv',
     'num_seriale',
     'confirm'
@@ -64,8 +64,7 @@ export class InvArticolo {
     ).subscribe(x => {
       this.num_inv.reset()
       this.num_seriale.reset()
-      this.dataSource.data = x
-      
+      this.dataSource.data = x      
     })
   }
 }
