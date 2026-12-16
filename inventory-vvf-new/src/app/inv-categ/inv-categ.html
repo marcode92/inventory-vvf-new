@@ -10,7 +10,6 @@
 
             <div class="row-position">
                 <div class="info-box">
-                    <mat-icon>privacy_tip</mat-icon>
                     <div class="mod-sel">
                         <mat-label>Categoria</mat-label>
                         <mat-form-field appearance="outline" class="margin">
@@ -34,6 +33,9 @@
                                     {{ s_cat.value }}
                                 </mat-option>
                             </mat-select>
+                            <mat-error *ngIf="categoryCtrl.get('sottocategoria')?.hasError('required')">
+                        Campo obbligatorio
+                    </mat-error>
                         </mat-form-field>
                     </div>
                 </div>
@@ -47,8 +49,8 @@
 </ng-template>
 <mat-dialog-actions align="end" class="dialog-actions">
     <button mat-button mat-dialog-close>Annulla</button>
-    <button *ngIf="showaddcategory" mat-raised-button color="primary" (click)="getNewCategory()">Salva</button>
+    <button *ngIf="showaddcategory" mat-raised-button color="primary" (click)="getNewCategory()">Salva</button><!-- 
     <button *ngIf="!showaddcategory" mat-raised-button color="primary" (click)="add()" disabled="true">Aggiungi categoria</button>
-    <button *ngIf="!showaddcategory" mat-raised-button color="primary" (click)="addDetails()">Dettagli sottocategoria</button>
+    <button *ngIf="!showaddcategory" mat-raised-button color="primary" (click)="addDetails()">Dettagli sottocategoria</button> -->
     <button *ngIf="!showaddcategory" mat-raised-button color="primary" (click)="createModel()">Procedi</button>
 </mat-dialog-actions>

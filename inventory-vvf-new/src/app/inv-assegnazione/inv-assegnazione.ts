@@ -8,52 +8,22 @@ import { MatIcon } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
-import { Article } from '../yaml/inventory-yaml';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { ServiceInventory } from '../service/service-inventory';
+import { tap, switchMap, of } from 'rxjs';
 
 @Component({
   selector: 'app-inv-assegnazione',
   imports: [MatCardModule, ReactiveFormsModule, MatIcon,ReactiveFormsModule,
      MatFormField, MatInputModule, CommonModule,
-     MatSelectModule, MatButtonModule,MatTableModule],
+     MatSelectModule, MatButtonModule,MatTableModule, MatCheckboxModule],
   templateUrl: './inv-assegnazione.html',
   styleUrl: './inv-assegnazione.scss',
 })
 export class InvAssegnazione {
-  displayedColumns: string[] = [
-    'posizione',
-    'articolo',
-    'delete',
-  ]
-
-  dataSource = [
-    {
-      num_inventario: '10025',
-      seriale: 'FJX12345',
-      stato:'DA_INVENTARIARE',
-      possessore: 'Mario Rossi',
-      last_move: '2026-11-08'
-    },
-    {
-      num_inventario: '10026',
-      seriale: 'FJX12346',
-      stato:'assegnato',
-      possessore: null,
-      last_move: '2026-11-09'
-    },
-    {
-      num_inventario: '10027',
-      seriale: 'FJX12347',
-      stato: 'DA_INVENTARIARE',
-      possessore: 'Luigi Bianchi',
-      last_move: '2026-11-10'
-    }
-  ];
-
-  listCatName = ['asd','asd1','asd2']
-  listsottoCatName = ['sottocateg','sottocateg','sottocateg']
-  listModelli = ['fujitsu','dell']
-  listModelli2 = ['svelto','smac']
-  models = ['']
+  listCatName = new Map<string, string>
+  listsottoCatName = new Map<string, string>
+  listModelli = new Map<string, string>
 
   assignForm = new FormGroup({
     stanza: new FormControl(),
@@ -62,31 +32,58 @@ export class InvAssegnazione {
     categoria: new FormControl(),
     sottocategoria: new FormControl({value:'',disabled:true}),
     modello: new FormControl({value:'',disabled:true}),
-    delete: new FormControl()
-    /* tecn:  new FormArray<FormGroup>([]) */
-})
+    showAv: new FormControl('true')
+  })
+
+  constructor(private serviceInventory: ServiceInventory){
+  }
 
 ngOnInit(){
-  this.assignForm.controls.categoria.valueChanges.subscribe(value => {
-    const sottocategoria = this.assignForm.controls.sottocategoria;
-    const modello = this.assignForm.controls.modello;
-    console.log('PRIMA:', sottocategoria.disabled);
-    sottocategoria.reset();
-    if(value){
-      sottocategoria.enable();
-      modello.enable()
-      if(value === 'asd1')
-      this.models = this.listModelli
-    else 
-      this.models = this.listModelli2
-    } else {
-      sottocategoria.disable();
+  this.serviceInventory.getCategoryList().subscribe(x => {
+      x.forEach(cat => {
+        if (cat.id)
+          this.listCatName.set(cat.id, cat.nome_categoria)
+      })
+    })
+this.assignForm.get('categoria')?.valueChanges.pipe(
+      tap(() => {
+        this.assignForm.markAllAsTouched();
+        this.assignForm.controls.sottocategoria.disable();
+        this.assignForm.controls.sottocategoria.reset()
+        this.listsottoCatName.clear()
+      }),
+      switchMap(id =>
+        id ? this.serviceInventory.getSottoCategoryList(id) : of([]))).subscribe(x => {
+          if (x.length) {
+            this.assignForm.controls.sottocategoria.enable();
+            x.forEach(cat => {
+              if (cat.id)
+                this.listsottoCatName.set(cat.id, cat.nome_sottocategoria)
+            })
+          }
 
-    }
+        })
+        
+      this.assignForm.get('sottocategoria')?.valueChanges.pipe(
+        tap(() => {
+        this.assignForm.markAllAsTouched();
+        this.assignForm.controls.modello.disable();
+        this.assignForm.controls.modello.reset()
+        this.listModelli.clear()
+      }),
+      switchMap(id =>
+        id? this.serviceInventory.getModelByCategory(this.assignForm.controls.categoria.value,id || ''): of([]))).subscribe(x => 
+          {
+            if(x.length){
+              this.assignForm.controls.modello.enable();
+            x.forEach(mod => {
+              if(mod.id_modello && mod.nome_modello)
+                this.listModelli.set(mod.id_modello,mod.nome_modello)
+            })}
+        })
+      }
 
-    console.log(':', sottocategoria.disabled);
-  })
-}
+
 move(){
   console.log("move")
 }

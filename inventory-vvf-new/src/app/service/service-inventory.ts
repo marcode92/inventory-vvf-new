@@ -14,11 +14,8 @@ export class ServiceInventory {
 
   }
   /************CRUD MODELS**********************/
-  getModel(id: string): Observable<Model> {
-    return this.http.get<Model>(`${this.baseUrl}/modello?id=${id}`)
-  }
   getModelbyName(nome_modello: string): Observable<string> {
-    return this.http.get<string>(`${this.baseUrl}/nomemodello?nome_modello=${nome_modello}`)
+    return this.http.get<string>(`${this.baseUrl}/modello/nome_modello/${nome_modello}`)
   }
   getModelList(): Observable<Model[]> {
     return this.http.get<Model[]>(`${this.baseUrl}/modello`)
@@ -26,29 +23,26 @@ export class ServiceInventory {
   createModel(body: Model): Observable<Model> {
     return this.http.post<Model>(`${this.baseUrl}/modello`, body)
   }
-  updateModel(id: string, body: Model): Observable<Model> {
-    return this.http.post<Model>(`${this.baseUrl}/modello/${id}`, body)
-  }
-
+  getModelByCategory(id_categoria:string,id_sottocategoria:string): Observable<Model[]> {
+    return this.http.get<Model[]>(`${this.baseUrl}/modello/filter/${id_categoria}/${id_sottocategoria}`)
+  }  
   /************CRUD CATEGORY**********************/
   getCategoryList(): Observable<Categoria[]> {
     return this.http.get<Categoria[]>(`${this.baseUrl}/categoria`)
   }
   getSottoCategoryList(id?: string): Observable<Sottocategoria[]> {
-    return this.http.get<Sottocategoria[]>(`${this.baseUrl}/sottocategoria/${id}`)
+    return this.http.get<Sottocategoria[]>(`${this.baseUrl}/categoria/sottocategoria/${id}`)
   }
-  getCategory(id?: string): Observable<Categoria> {
-    return this.http.get<Categoria>(`${this.baseUrl}/categoria/${id}`)
-  }
+  
   getSottoCategory(id_categoria?: string, id_sottocategoria?: string): Observable<Sottocategoria> {
-    return this.http.get<Sottocategoria>(`${this.baseUrl}/sottocategoria/${id_categoria}/${id_sottocategoria}`)
+    return this.http.get<Sottocategoria>(`${this.baseUrl}/categoria/sottocategoria/${id_categoria}/${id_sottocategoria}`)
   }
   createCategoryList(body: Categoria): Observable<Categoria> {
     return this.http.post<Categoria>(`${this.baseUrl}/categoria`, body)
   }
 
   createSottoCategoryList(body: Categoria): Observable<Sottocategoria> {
-    return this.http.post<Sottocategoria>(`${this.baseUrl}/sottocategoria`, body)
+    return this.http.post<Sottocategoria>(`${this.baseUrl}/categoria/sottocategoria`, body)
   }
 
   /********************************ARRIVAL*********/

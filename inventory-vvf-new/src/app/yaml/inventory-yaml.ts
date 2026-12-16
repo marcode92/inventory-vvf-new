@@ -53,6 +53,7 @@ export interface ArticleDetails {
 }
 
 export enum Stato {
+  ASSEGNATO = 'Assegnato',
   DA_INVENTARIARE = 'Da inventariare',
   MAGAZZINO = 'Magazzino',
   FUORI_USO = 'Fuori uso'

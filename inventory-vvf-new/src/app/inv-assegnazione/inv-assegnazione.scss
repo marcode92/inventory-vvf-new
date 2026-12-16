@@ -1,6 +1,6 @@
 .info-box {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: space-between;
     gap: 16px;
     padding: 16px;
@@ -8,6 +8,11 @@
     border-radius: 12px;
     background: #f5f7fa;
     margin-bottom: 12px;
+}
+
+.filter-form{
+    display: flex;
+    flex-direction: row;
 }
 
 .info-container {

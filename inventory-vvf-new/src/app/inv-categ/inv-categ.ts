@@ -27,8 +27,8 @@ export class InvCateg {
   listCatName = new Map<string, string>
   listsottoCatName = new Map<string, string>
   categoryCtrl = new FormGroup({
-    categoria: new FormControl(''),
-    sottocategoria: new FormControl({ value: '', disabled: true })
+    categoria: new FormControl('',Validators.required),
+    sottocategoria: new FormControl({ value: '', disabled: true }, Validators.required)
   })
 
   constructor(private dialogRef: MatDialogRef<InvCateg>, private serviceInventory: ServiceInventory, private router: Router) { }
@@ -44,6 +44,7 @@ export class InvCateg {
 
     this.categoryCtrl.get('categoria')?.valueChanges.pipe(
       tap(() => {
+        this.categoryCtrl.markAllAsTouched();
         this.categoryCtrl.controls.sottocategoria.disable();
         this.categoryCtrl.controls.sottocategoria.reset()
         this.listsottoCatName.clear()
@@ -61,6 +62,7 @@ export class InvCateg {
   }
 
   createModel() {
+    this.categoryCtrl.markAllAsTouched();
     if (this.categoryCtrl.valid) {
       this.dialogRef.close(this.categoryCtrl.value);
 
@@ -105,7 +107,6 @@ export class InvCateg {
     console.log(categoria)
     this.serviceInventory.createCategoryList(categoria).subscribe(_ => {
       this.dialogRef.close()
-
     });
   }
 }
