@@ -2,12 +2,10 @@
     display: flex;
     flex-direction: row;
     align-items: space-between;
-    gap: 16px;
+    gap: 32px;
     padding: 16px;
-    border: 1px solid #d5dce8;
-    border-radius: 12px;
-    background: #f5f7fa;
-    margin-bottom: 12px;
+    background: white;
+    margin: 12px;
 }
 
 .filter-form{
@@ -17,6 +15,7 @@
 
 .info-container {
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
     gap:20px;
 }
@@ -26,38 +25,34 @@
     flex-direction: column;
 }
 
-.big-icon {
-    font-size: 48px;
-    width: 48px;
-    height: 48px;
+.top-card-container {
+    margin:12px;
+    background-color: white;
+    padding-right:32px;
+    width: fit-content;
+
 }
 
-.big-button {
-    width: 64px;
-    height: 64px;
-    padding: 0px;
+.bottom-card-container {
+    margin:12px;
+    background: white;
+}
+
+.button-position {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
 }
 
-mat-card.info-box {
+.search-icon {
+  color: black;
+  font-size: 30px;
+  width: 40px;
+  height: 40px;
+}
+
+.footer-container {
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-    padding: 16px;
-    border: 1px solid #d5dce8;
-    border-radius: 12px;
-    margin-bottom: 12px;
-}
-
-.table-box{
-    width: 100%;
-    flex:1;
-    gap: 16px;
-    padding: 16px;
-    border: 1px solid #d5dce8;
-    border-radius: 12px;
-    margin-bottom: 12px;
+    justify-content: flex-end;
+    margin:12px; 
 }

@@ -1,5 +1,5 @@
 <div class="info-container">
- <mat-card class="info-box">
+ <mat-card class="top-card-container">
         <form [formGroup]="assignForm" class="info-box">
                 <div class="col-position">
                     <h4>Categoria</h4>
@@ -37,13 +37,25 @@
                 <mat-checkbox formControlName="showAv"></mat-checkbox> 
                 </div>
                 </div>
-                <div align="end" >
-                    <button mat-raised-button color="primary" (click)="Search()">Search</button>
-    </div><!-- 
-                <div class="col-position">
+                
+                <!--<div class="col-position">
                     <h4>Disponibilità 30/30</h4>
                 </div> -->
-        </form>
+                <div class="col-position">
+                     <h4>Search</h4>
+                     <div class="button-position">
+                    <button  mat-icon-button (click)="search()">
+                        <mat-icon class="search-icon">search</mat-icon>
+                    </button>
+                    </div>
+                </div>
+            </form>
     </mat-card>
-
+<mat-card>
+    <inv-assegnazione-table [articoli]="articoli"></inv-assegnazione-table>
+</mat-card>
+<div align="end" class="footer-container">
+    <button mat-button mat-dialog-close>Annulla</button>
+    <button mat-raised-button color="primary">Salva</button>
+</div>
 </div>

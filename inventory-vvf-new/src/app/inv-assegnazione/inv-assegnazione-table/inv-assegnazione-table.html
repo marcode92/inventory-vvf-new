@@ -1,0 +1,54 @@
+   
+   <table mat-table [dataSource]="dataSource">
+        <ng-container matColumnDef="fornitore">
+            <th mat-header-cell *matHeaderCellDef>
+                Fornitore
+            </th>
+            <td mat-cell *matCellDef="let row"> 
+                {{row.fornitore}}
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="num_seriale">
+            <th mat-header-cell *matHeaderCellDef>
+                Seriale
+            </th>
+            <td mat-cell *matCellDef="let row"> 
+                {{row.num_seriale}}
+            </td>
+        </ng-container>
+        
+        <ng-container matColumnDef="num_inv">
+            <th mat-header-cell *matHeaderCellDef>
+                Num.Inventario
+            </th>
+            <td mat-cell *matCellDef="let row"> 
+                {{row.num_inv}}
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="stanza">
+            <th mat-header-cell *matHeaderCellDef>
+                Stanza
+            </th>
+            <td mat-cell *matCellDef="let row"> 
+                <input matInput type="text" formControlName="stanza"/>
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="possessore">
+            <th mat-header-cell *matHeaderCellDef>
+                Possessore
+            </th>
+            <td mat-cell *matCellDef="let row"> 
+                <input matInput type="text" formControlName="possessore"/>
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="postazione">
+            <th mat-header-cell *matHeaderCellDef>
+                Postazione
+            </th>
+            <td mat-cell *matCellDef="let row"> 
+                <input matInput type="text" formControlName="postazione"/>
+            </td>
+        </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></tr>
+        <tr mat-row *matRowDef="let row; columns:displayedColumns"></tr>
+    </table>

@@ -11,12 +11,14 @@ import { MatTableModule } from '@angular/material/table';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { ServiceInventory } from '../service/service-inventory';
 import { tap, switchMap, of } from 'rxjs';
+import { InvAssegnazioneTable } from './inv-assegnazione-table/inv-assegnazione-table';
+import { ArticleDetails } from '../yaml/inventory-yaml';
 
 @Component({
   selector: 'app-inv-assegnazione',
   imports: [MatCardModule, ReactiveFormsModule, MatIcon,ReactiveFormsModule,
      MatFormField, MatInputModule, CommonModule,
-     MatSelectModule, MatButtonModule,MatTableModule, MatCheckboxModule],
+     MatSelectModule, MatButtonModule,MatTableModule, MatCheckboxModule, InvAssegnazioneTable],
   templateUrl: './inv-assegnazione.html',
   styleUrl: './inv-assegnazione.scss',
 })
@@ -24,6 +26,7 @@ export class InvAssegnazione {
   listCatName = new Map<string, string>
   listsottoCatName = new Map<string, string>
   listModelli = new Map<string, string>
+  articoli: ArticleDetails[] = [];
 
   assignForm = new FormGroup({
     stanza: new FormControl(),
@@ -84,8 +87,13 @@ this.assignForm.get('categoria')?.valueChanges.pipe(
       }
 
 
-move(){
-  console.log("move")
+search(){
+  const id_modello = this.assignForm.controls.modello.value!;
+  const check = this.assignForm.controls.showAv.value!
+  this.serviceInventory.getListaArticoli(id_modello,check).subscribe(x=>
+    this.articoli = x
+  )
+  
 }
 
 removeRow(index: number) {
